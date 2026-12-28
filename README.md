@@ -979,6 +979,7 @@ DisableCaptureService.bat / EnableCaptureService.bat (REQUIRED BY SHADERGLASS)
 - https://www.elevenforum.com/members/garlin.5387
 - https://www.elevenforum.com/members/csmc.38355
 - Blixxky
+- 0x3125
 - jdallmann
 - Kizzimo
 - foss-lover34
