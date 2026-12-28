@@ -703,7 +703,7 @@ RemoveWindowsClientCBS.bat
 
 RemoveCredDialogHost.bat
 
-RemoveXGpuEjectDialog.bat
+RemoveXGpuEjectDialog.bat / RemoveXGpuEjectDialog.ps1
 
 RemovePrintDialog.bat
 
