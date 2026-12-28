@@ -41,6 +41,9 @@ cd "%~dp0"
 call EnablePowershell.bat
 cd "%~dp0"
 
+call SetACL.bat
+cd "%~dp0"
+
 call EnableTLS1.2.bat
 cd "%~dp0"
 
@@ -111,7 +114,11 @@ goto :eof
 :fsoon
 echo User chose Enable FSO
 
+cd "%~dp0"
 call EnableFullscreenOptimizations.bat
+cd "%~dp0"
+
+ECHO R | powershell.exe ./EnableFullscreenOptimizations.ps1
 cd "%~dp0"
 
 goto :end
@@ -119,8 +126,15 @@ goto :end
 :fsooff
 echo User chose Disable FSO (HDR OFF)
 
+cd "%~dp0"
 call DisableFullscreenOptimizations.bat
 cd "%~dp0"
+
+
+ECHO R | powershell.exe ./DisableFullscreenOptimizations.ps1
+cd "%~dp0"
+
+
 
 goto :end
 

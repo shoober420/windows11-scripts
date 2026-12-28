@@ -5,7 +5,33 @@ Its not only about FPS, but also latency.
 
 ----------------------------------------------------------
 
-AV software is bloat, DisableWindowsDefender.bat and SecuritySettings.bat are NOT viruses. (Disabler.AME!MTB, Ulthar, Sabsik, Wacatac, and Kepavll!rfn FALSE POSITIVES)
+gammadion project gets its name from the windows xp logo design
+
+These scripts contain **NO VIRUSES**
+
+**FALSE POSITIVES**:
+- trojan.pantera/alien
+- trojan.killav
+  - DisableWindowsDefender.bat
+  - Trojan:Script/Wacatac.B!ml
+  - Advanced_Install.bat
+  - Expert_Install.bat
+  - WallpaperSolidColorHighContrast.bat
+  - DisableSoundEnhancements.ps1
+  - DisableDWM.bat
+  - dwminit.bat
+  - SystemApps.bat
+  - AMD_GPUScaling.ps1
+- BehavesLike.Backdoor.zq
+  - DeleteCache+Logs.bat
+- Disabler.AME!MTB
+- Ulthar
+- Sabsik
+- Kepavll!rfn
+
+----------------------------------------------------------
+
+AV software is bloat, stop downloading viruses.
 
 Windows Firewall is bloat, use router firewall.
 
@@ -19,9 +45,15 @@ Right click > Run as administrator
 
 ----------------------------------------------------------
 
+NOTE: Some MotherBoards require Intel SpeedStep and Intel Turbo Boost enabled in BIOS to get max CPU clock speed
+
+NOTE: Perform a WinRE > Troubleshoot > "Reset this PC" after every new Windows Canary build update to avoid borking WMI
+
+NOTE: Disable Windows Defender before running Advanced_Install.bat or some script actions will be blocked
+
 NOTE: Reinstall Windows from USB ISO to fully restore apps, registry, and original settings
 
-NOTE: Doing a "Refresh your PC: Local reinstall" will NOT install deleted Windows apps and NOT restore original registry fully, "Cloud download" option recommended if USB ISO unavailable
+NOTE: Reset this PC > "Local reinstall" will NOT install deleted Windows apps and NOT restore original registry fully, "Cloud download" option recommended if USB ISO unavailable
 
 **Each installation choice has its own batch script for easy setup**
 
@@ -159,6 +191,8 @@ Make sure to disable any unused network adapters under Device Manager, or script
 
 # Expert Install Instructions
 
+MUST USE PsExec WITH Expert_Install.bat WHEN SAFE MODE IS BORKED
+
 Update BIOS
 
 Update TPM
@@ -208,6 +242,11 @@ Update Video Drivers
 
 - Intel 7th-10th Gen Processor Video Drivers: https://www.intel.com/content/www/us/en/download/776137/intel-7th-10th-gen-processor-graphics-windows.html
 
+Download latest sound drivers
+ - https://www.toppingaudio.com/downloads
+  + REQUIRED FOR ASIO (Audio Stream Input/Output)
+  + ASIO IS RECOMMENDED OVER WASAPI (Windows Audio Session API)
+
 - Windows Insider Canary Blog: https://blogs.windows.com/windows-insider/
 
 RESTART
@@ -221,6 +260,7 @@ RESTART
 
 Install DirectX End-User Runtime Web Installer (dxwebsetup.exe)
 - Download (https://www.microsoft.com/en-us/download/details.aspx?id=35)
+- OFFLINE INSTALLER (https://www.microsoft.com/en-us/download/details.aspx?id=8109)
 
 Install SetACL
  - Download (https://helgeklein.com/download/)
@@ -228,6 +268,9 @@ Install SetACL
 
 Download SetTimerResolution
  - https://github.com/valleyofdoom/TimerResolution
+
+Download PsExec
+ - https://learn.microsoft.com/en-us/sysinternals/downloads/psexec
 
 Download Winget
  - InstallWinget.bat

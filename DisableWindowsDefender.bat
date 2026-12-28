@@ -59,7 +59,8 @@ takeown /s %computername% /u %username% /f "%WinDir%\System32\smartscreen.exe"
 icacls "%WinDir%\System32\smartscreen.exe" /grant:r %username%:F
 taskkill /im smartscreen.exe /f
 rem del "%WinDir%\System32\smartscreen.exe" /s /f /q
-ren "%WinDir%\System32\smartscreen.exe" "smartscreen.exe.bak"
+rem ren "%WinDir%\System32\smartscreen.exe" "smartscreen.exe.bak"
+move /y "%WinDir%\System32\smartscreen.exe" "%WinDir%\System32\smartscreen.exe.bak"
 
 rem # Detect and block potentially unwanted applications
 rem # 0 = Off / 1 = On
@@ -123,6 +124,7 @@ takeown /s %computername% /u %username% /f "C:\ProgramData\Microsoft\Windows Def
 icacls "C:\ProgramData\Microsoft\Windows Defender\Platform" /grant:r %username%:F
 taskkill /im MsMpEng.exe /f
 taskkill /im NisSrv.exe /f
+taskkill /im MpDefenderCoreService.exe /f
 rem # del "C:\ProgramData\Microsoft\Windows Defender\Platform" /s /f /q
 ren "C:\ProgramData\Microsoft\Windows Defender\Platform" "Platform.bak"
 
@@ -268,21 +270,42 @@ reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates" /v
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates" /v "SignatureDisableNotification" /t REG_DWORD /d "1" /f
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates" /v "DisableScanOnUpdate" /t REG_DWORD /d "1" /f
 
+rem # Disable Windows Defender Startup Launch Entry
+reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v "Windows Defender" /f
+
+
+
+taskkill /im smartscreen.exe /f
+taskkill /im MsMpEng.exe /f
+taskkill /im NisSrv.exe /f
+taskkill /im MpDefenderCoreService.exe /f
+taskkill /im AggregatorHost.exe /f
+taskkill /im CrossDeviceResume.exe /f
+
 
 
 rem # Disable Anti-malware Service Executable (to restore run "sfc /scannow")
-rem takeown /s %computername% /u %username% /f "C:\ProgramData\Microsoft\Windows Defender\Platform\*\MsMpEng.exe"
-rem icacls "C:\ProgramData\Microsoft\Windows Defender\Platform\*\MsMpEng.exe" /grant:r %username%:F
-rem taskkill /im MsMpEng.exe /f
-rem del "C:\ProgramData\Microsoft\Windows Defender\Platform\*\MsMpEng.exe" /s /f /q
-rem ren "C:\ProgramData\Microsoft\Windows Defender\Platform\*\MsMpEng.exe" "MsMpEng.exe.bak"
+takeown /s %computername% /u %username% /f "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MsMpEng.exe"
+icacls "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MsMpEng.exe" /grant:r %username%:F
+taskkill /im MsMpEng.exe /f
+rem del "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MsMpEng.exe" /s /f /q
+ren "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MsMpEng.exe" "MsMpEng.exe.bak"
 
 rem # Disable Microsoft Network Realtime Inspection Service (to restore run "sfc /scannow")
-rem takeown /s %computername% /u %username% /f "C:\ProgramData\Microsoft\Windows Defender\Platform\*\NisSrv.exe"
-rem icacls "C:\ProgramData\Microsoft\Windows Defender\Platform\*\NisSrv.exe" /grant:r %username%:F
-rem taskkill /im NisSrv.exe /f
-rem del "C:\ProgramData\Microsoft\Windows Defender\Platform\*\NisSrv.exe" /s /f /q
-rem ren "C:\ProgramData\Microsoft\Windows Defender\Platform\*\NisSrv.exe" "NisSrv.exe.bak"
+takeown /s %computername% /u %username% /f "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\NisSrv.exe"
+icacls "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\NisSrv.exe" /grant:r %username%:F
+taskkill /im NisSrv.exe /f
+rem del "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\NisSrv.exe" /s /f /q
+ren "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\NisSrv.exe" "NisSrv.exe.bak"
+
+rem # Disable Antimalware Core Service (to restore run "sfc /scannow")
+takeown /s %computername% /u %username% /f "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MpDefenderCoreService.exe"
+icacls "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MpDefenderCoreService.exe" /grant:r %username%:F
+taskkill /im MpDefenderCoreService.exe /f
+rem del "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MpDefenderCoreService.exe" /s /f /q
+ren "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MpDefenderCoreService.exe" "MpDefenderCoreService.exe.bak"
+
+
 
 rem # Requires SetACL.bat to be run first
 rem # Gives ownership to reg keys

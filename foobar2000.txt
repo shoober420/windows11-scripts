@@ -1,0 +1,49 @@
+foobar2000 setup
+
+Download latest sound drivers
+ - https://www.toppingaudio.com/downloads
+  + REQUIRED FOR ASIO
+
+Download latest foobar2000 preview
+ - https://www.foobar2000.org/windows
+ - portable install
+
+Download ASIO component (Audio Stream Input/Output)
+ - https://www.foobar2000.org/components/view/foo_out_asio
+ - place in "foobar2000\components" directory
+ - File > Preferences > Components > Install
+
+ - File > Preferences > Playback:
+  + ReplayGain - Source mode: none
+  + ReplayGain - Processing: none
+
+ - File > Preferences > Playback > Decoding: foobar2000 Sweep Decoder UNTICK
+
+ - File > Preferences > Playback > Output:
+  + Device: ASIO : Topping USB Audio Device
+
+ - File > Preferences > Playback > Output > Devices: UNTICK ALL EXCEPT ASIO
+
+ - File > Preferences > Tools > ReplayGain Scanner:
+  + Downsample high-definition content: UNTICK
+  + True peak scan: UNTICK
+
+ - File > Preferences > Advanced:
+  + Visualisations > Use hardware acceleration: CHECKMARK
+  + Networking > Allow seeking over HTTP: UNTICK
+  + Playback > Exclusive output overrides: CHECKMARK
+  + Playback > Use event: CHECKMARK*
+  + Shuffle > Volume step (dB): 0
+  + Thread priority > Thread priority: 7
+  + Thread priority > Use MMCSS: UNTICK
+  + Opus > Header gain: Leave null
+  + File Integrity Verifier > Maximum threads: :CPU THREADS:
+
+View > Layout > Quick setup:
+ - Main Layout: Slim View + Tabs
+ - Colors: Black
+ - Playlist Layout: Album art in playlist
+
+* push playback is default for foobar2000, pull (event) playback must be enabled manually
+
+ASIO (Audio Stream Input/Output) IS RECOMMENDED OVER WASAPI (Windows Audio Session API)

@@ -63,7 +63,7 @@ bcdedit /deletevalue numproc
 
 
 
-for /f "tokens=2 delims=^=" %%f in ('wmic cpu get NumberOfCores /value ^| find "="') do set Cores=%%f
+rem for /f "tokens=2 delims=^=" %%f in ('wmic cpu get NumberOfCores /value ^| find "="') do set Cores=%%f
 
 rem bcdedit /set numproc %Cores%
 

@@ -7,6 +7,10 @@ rem # Requires SAFE MODE
 
 rem # Requires SetACL.bat script to be run first
 
+rem # MUST BE RUN WHEN Expert_Install.bat (PsExec) IS USED
+
+rem # BORKS WINGET
+
 PAUSE
 
 rem # Launch SetACL.bat to take ownership of reg keys

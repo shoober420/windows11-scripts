@@ -92,4 +92,13 @@ pnputil /disable-device "ACPI\INT33A1\1"
 rem # Microsoft Print to PDF
 pnputil /disable-device "SWD\PRINTENUM\{8C9B425C-5DD5-4DC1-AFDE-4EDFD21FFDAE}"
 
+rem # Voice Clarity
+pnputil /disable-device "SWD\DRIVERENUM\{96bedf2c-18cb-4a15-b821-5e95ed0fea61}#VocaEffectPack&1&8b7011a&0"
+
+rem # Intel(R) Optane(TM) Pinning Shell Extensions
+pnputil /disable-device "SWD\DRIVERENUM\PinningShellExtension&4&12428af5&0"
+
+rem # Intel(R) Optane(TM) Memory and Storage Management Component
+pnputil /disable-device "SWD\DRIVERENUM\{8541B81C-193B-4F91-A86B-53DF20C1974B}#RSTHSA&4&12428AF5&0"
+
 PAUSE

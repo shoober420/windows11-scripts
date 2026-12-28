@@ -52,4 +52,10 @@ taskkill /im SearchHost.exe /f
 rem del "C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe" /s /f /q
 ren "C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe.bak" "SearchHost.exe"
 
+cd "%~dp0"
+call EnableWindowsFirewall.bat
+
+cd "%~dp0"
+call EnableEventTraceSessions.bat
+
 PAUSE

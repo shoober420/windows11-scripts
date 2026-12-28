@@ -6,6 +6,8 @@ rem # Disabling DWM borks admin rights
 
 rem # Renaming dwmapi.dll freezes system after boot
 
+rem # Renaming dwminit.dll breaks video games (fullscreen)
+
 rem # https://youtu.be/K_4i6X5OAw8
 rem # https://youtu.be/1iXfUThaQ1Q
 rem # https://youtu.be/j6_GXujgM3Y
@@ -78,7 +80,7 @@ echo.
 echo Shell Infrastructure Host (sihost.exe)
 echo.
 echo 1. Disable Shell Infrastructure Host (sihost.exe) (SLOW SYSTEM)
-echo 2. Enable Shell Infrastructure Host (sihost.exe) (RECOMMENDED)
+echo 2. Enable Shell Infrastructure Host (sihost.exe)
 echo 3. SKIP
 echo C. Cancel
 echo.
@@ -107,7 +109,7 @@ call DisableShellInfrastructureHost.bat
 goto :end
 
 :sion
-echo User chose Enable Shell Infrastructure Host (sihost.exe) (RECOMMENDED)
+echo User chose Enable Shell Infrastructure Host (sihost.exe)
 
 cd "%~dp0"
 call EnableShellInfrastructureHost.bat
@@ -208,15 +210,13 @@ PAUSE
 
 
 
-rem # Disabling dwminit.dll is required when using DWM and disabling "Windows\Resources" or screen flickers then turns black
-
 rem # DWM: OFF / sihost: OFF / Resources: OFF / SystemApps: ON = GAME CRASH / VERY SLOW
 
 rem # DWM: OFF / sihost: ON / Resources: OFF / SystemApps: ON = SYSTEM BROKEN
 
 rem # DWM: OFF / sihost: OFF / Resources: OFF / SystemApps: OFF = GAME CRASH / VERY SLOW
 
-rem # DWM: OFF / sihost: ON / Resources: OFF / SystemApps: OFF = WORKS (GAME BROKEN ON VANILLA SYSTEM)
+rem # DWM: OFF / sihost: ON / Resources: OFF / SystemApps: OFF = WORKS / GAME BROKEN WITH VANILLA SYSTEM
 
 rem # DWM: ON / sihost: ON / Resources: OFF / SystemApps: OFF = SYSTEM BROKEN
 

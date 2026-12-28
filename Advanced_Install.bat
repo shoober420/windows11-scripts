@@ -34,9 +34,77 @@ rem # https://github.com/HakanFly/Windows-Tweaks
 rem # http://bbs.c3.wuyou.net/forum.php?mod=viewthread&tid=437913
 rem # https://github.com/CrackedStuffEZ
 
+rem # DisableUI.bat required to fix CrossDeviceResume.exe error after login
+
+rem # RECOMMENDED TO DISABLE WINDOWS DEFENDER BEFORE RUNNING Advanced_Install.bat
+
+rem # MUST USE PsExec WITH Expert_Install.bat WHEN SAFE MODE IS BORKED
+
+rem # USE ALTERNATE DIRECTORY IN SetACL.bat BEFORE RUNNING Expert_Install.bat
+
+rem # MUST RUN Expert_Install.bat (PsExec) before Advanced_Install.bat WHEN SAFE MODE IS BORKED
+
+rem # MUST RUN DisableWindowsFirewall.bat and DisableEventTraceSessions.bat AFTER Expert_Install.bat (PsExec)
+
+
+
+PAUSE
+
 
 
 cd "%~dp0"
+call SetACL.bat
+cd "%~dp0"
+
+
+
+@echo off
+
+
+
+echo.
+echo 1. Disable Windows Defender (Prevents advanced tweak commands from being blocked)
+echo 2. SKIP
+echo C. Cancel
+echo.
+choice /c 123C /m "Choose an option :"
+
+if 3 EQU %ERRORLEVEL% (
+echo User chose to cancel.
+) else if 2 EQU %ERRORLEVEL% (
+call :shkippp
+) else if 1 EQU %ERRORLEVEL% (
+call :defoff
+) else if 0 EQU %ERRORLEVEL% (
+echo User bailed out.
+)
+
+goto :eof
+
+:defoff
+echo User chose Disable Windows Defender (Prevents advanced tweak commands from being blocked)
+
+cd "%~dp0"
+call DisableWindowsDefender.bat
+
+goto :end
+
+:shkippp
+echo User chose SKIP
+
+goto :end
+
+:end
+
+
+
+@echo on
+
+
+
+cd "%~dp0"
+
+
 
 call EnablePowerShell.bat
 cd "%~dp0"
@@ -62,7 +130,8 @@ cd "%~dp0"
 call TimerTweaks.bat
 cd "%~dp0"
 
-call HardDrive_Tweaks.bat
+rem call HardDrive_Tweaks.bat
+powershell ./HardDrive_Tweaks.ps1
 cd "%~dp0"
 
 call USBTweaks.bat
@@ -84,9 +153,6 @@ call PowerPlanUltra.bat
 cd "%~dp0"
 
 call DisableScheduledTasks.bat
-cd "%~dp0"
-
-call DisableSysMain.bat
 cd "%~dp0"
 
 call DisableEdge.bat
@@ -111,6 +177,9 @@ call DisablePageFile.bat
 cd "%~dp0"
 
 call RemoveRemoteDesktopConnection.bat
+cd "%~dp0"
+
+call DisableHighPrecisionEventTimer.bat
 cd "%~dp0"
 
 call RemoveWindowsApps.bat
@@ -174,9 +243,6 @@ cd "%~dp0"
 call RefreshRate.bat
 cd "%~dp0"
 
-call EnableSystemProfile.bat
-cd "%~dp0"
-
 call GPU_Scheduling.bat
 cd "%~dp0"
 
@@ -214,14 +280,18 @@ goto :eof
 :pe
 echo User chose Enable Prefetcher (RECOMMENDED)
 
+cd "%~dp0"
 call EnablePrefetcher.bat
+cd "%~dp0"
 
 goto :end
 
 :pd
 echo User chose Disable Prefetcher
 
+cd "%~dp0"
 call DisablePrefetcher.bat
+cd "%~dp0"
 
 goto :end
 
@@ -259,14 +329,18 @@ goto :eof
 :se
 echo User chose Enable SuperFetch
 
+cd "%~dp0"
 call EnableSysMain.bat
+cd "%~dp0"
 
 goto :end
 
 :sd
 echo User chose Disable SuperFetch
 
+cd "%~dp0"
 call DisableSysMain.bat
+cd "%~dp0"
 
 goto :end
 
@@ -280,17 +354,23 @@ goto :end
 
 
 echo.
-echo 1. Above Normal Priority (RECOMMENDED)
+echo 1. Above Normal Priority
 echo 2. High Priority
-echo 3. SKIP
+echo 3. Disable Audit Level ONLY (RECOMMENDED)
+echo 4. DELETE REGISTRY KEYS
+echo 5. SKIP
 echo C. Cancel
 echo.
-choice /c 123C /m "Choose an option :"
+choice /c 12345C /m "Choose an option :"
 
-if 4 EQU %ERRORLEVEL% (
+if 6 EQU %ERRORLEVEL% (
    echo User chose to cancel.
-) else if 3 EQU %ERRORLEVEL% (
+) else if 5 EQU %ERRORLEVEL% (
    call :scccipsterzzz
+) else if 4 EQU %ERRORLEVEL% (
+   call :deletekeys
+) else if 3 EQU %ERRORLEVEL% (
+   call :disaudit
 ) else if 2 EQU %ERRORLEVEL% (
    call :highp
 ) else if 1 EQU %ERRORLEVEL% (
@@ -302,16 +382,38 @@ if 4 EQU %ERRORLEVEL% (
 goto :eof
 
 :aboven
-echo User chose Above Normal Priority (RECOMMENDED)
+echo User chose Above Normal Priority
 
+cd "%~dp0"
 call AboveNormalPriority.bat
+cd "%~dp0"
 
 goto :end
 
 :highp
 echo User chose High Priority
 
+cd "%~dp0"
 call HighPriority.bat
+cd "%~dp0"
+
+goto :end
+
+:disaudit
+echo User chose Disable Audit Level ONLY (RECOMMENDED)
+
+cd "%~dp0"
+call DisableAuditLevel.bat
+cd "%~dp0"
+
+goto :end
+
+:deletekeys
+echo User chose DELETE REGISTRY KEYS
+
+cd "%~dp0"
+call DisablePriority.bat
+cd "%~dp0"
 
 goto :end
 
@@ -349,14 +451,18 @@ goto :eof
 :secoff
 echo User chose Disable Security Settings (BREAKS CERTAIN ANTICHEATS)
 
+cd "%~dp0"
 call SecuritySettings.bat
+cd "%~dp0"
 
 goto :end
 
 :secac
 echo User chose Disable Security Settings (ANTICHEAT SUPPORT)
 
+cd "%~dp0"
 call SecuritySettings_AntiCheat.bat
+cd "%~dp0"
 
 goto :end
 
@@ -391,14 +497,18 @@ goto :eof
 :BTON
 echo User chose BLUETOOTH ENABLED
 
+cd "%~dp0"
 call EnableBluetooth.bat
+cd "%~dp0"
 
 goto :end
 
 :BTOFF
 echo User chose BLUETOOTH DISABLED
 
+cd "%~dp0"
 call DisableBluetooth.bat
+cd "%~dp0"
 
 goto :end
 
@@ -407,14 +517,17 @@ goto :end
 
 
 echo.
-echo 1. TPM + BitLocker ENABLED
-echo 2. TPM + BitLocker DISABLED
+echo 1. TPM ENABLED
+echo 2. TPM DISABLED (BREAKS CERTAIN ANTICHEATS / EAC)
+echo 3. SKIP
 echo C. Cancel
 echo.
-choice /c 12C /m "Choose an option :"
+choice /c 123C /m "Choose an option :"
 
-if 3 EQU %ERRORLEVEL% (
+if 4 EQU %ERRORLEVEL% (
    echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+   call :TPMSKIP
 ) else if 2 EQU %ERRORLEVEL% (
    call :TPMOFF
 ) else if 1 EQU %ERRORLEVEL% (
@@ -428,14 +541,78 @@ goto :eof
 :TPMON
 echo User chose TPM ENABLED
 
+cd "%~dp0"
+call EnableTPM+SecureBoot.bat
+cd "%~dp0"
+
 goto :end
 
 :TPMOFF
 echo User chose TPM DISABLED
 
+cd "%~dp0"
 call DisableTPM+SecureBoot.bat
+cd "%~dp0"
+
+goto :end
+
+:TPMSKIP
+echo User chose SKIP
+
+cd "%~dp0"
+
+goto :end
+
+:end
+
+
+
+echo.
+echo 1. BitLocker + File Compression ENABLED
+echo 2. BitLocker + File Compression DISABLED
+echo 3. SKIP
+echo C. Cancel
+echo.
+choice /c 123C /m "Choose an option :"
+
+if 4 EQU %ERRORLEVEL% (
+   echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+   call :BLSKIP
+) else if 2 EQU %ERRORLEVEL% (
+   call :BLOFF
+) else if 1 EQU %ERRORLEVEL% (
+   call :BLON
+) else if 0 EQU %ERRORLEVEL% (
+   echo User bailed out.
+)
+
+goto :eof
+
+:BLON
+echo User chose BitLocker + File Compression ENABLED
+
+cd "%~dp0"
+call EnableBitLocker.bat
+cd "%~dp0"
+
+goto :end
+
+:BLOFF
+echo User chose BitLocker + File Compression DISABLED
+
+cd "%~dp0"
 call DisableBitLocker.bat
+cd "%~dp0"
 call Decrypt+OSCompression.bat
+cd "%~dp0"
+
+goto :end
+
+:BLSKIP
+echo User chose SKIP
+
+cd "%~dp0"
 
 goto :end
 
@@ -446,12 +623,15 @@ goto :end
 echo.
 echo 1. Static IP Connection
 echo 2. DHCP Connection
+echo 3. SKIP
 echo C. Cancel
 echo.
-choice /c 12C /m "Choose an option :"
+choice /c 123C /m "Choose an option :"
 
-if 3 EQU %ERRORLEVEL% (
+if 4 EQU %ERRORLEVEL% (
    echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+   call :ZKEP
 ) else if 2 EQU %ERRORLEVEL% (
    call :DHCPON
 ) else if 1 EQU %ERRORLEVEL% (
@@ -470,10 +650,20 @@ goto :end
 :STATICON
 echo User chose Static IP Connection
 
+cd "%~dp0"
 call DisableDHCP.bat
+cd "%~dp0"
 call StaticIPConnection.bat
+cd "%~dp0"
 call DisableWinHTTP.bat
+cd "%~dp0"
 call DisableWLAN_AutoConfig.bat
+cd "%~dp0"
+
+goto :end
+
+:ZKEP
+echo User chose SKIP
 
 goto :end
 
@@ -484,12 +674,15 @@ goto :end
 echo.
 echo 1. NVIDIA GPU
 echo 2. AMD GPU
+echo 3. SKIP
 echo C. Cancel
 echo.
-choice /c 12C /m "Choose an option :"
+choice /c 123C /m "Choose an option :"
 
-if 3 EQU %ERRORLEVEL% (
+if 4 EQU %ERRORLEVEL% (
    echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+   call :GPUSHCEPS
 ) else if 2 EQU %ERRORLEVEL% (
    call :AMD
 ) else if 1 EQU %ERRORLEVEL% (
@@ -503,14 +696,32 @@ goto :eof
 :AMD
 echo User chose AMD GPU
 
-call AMDGPUTweaks.bat
+rem call AMDGPUTweaks.bat
+
+cd "%~dp0"
+powershell.exe ./AMDGPUTweaks.ps1
+cd "%~dp0"
+
+powershell.exe ./AMDGPU_Boost_Upscaling.ps1
+cd "%~dp0"
 
 goto :end
 
 :NV
 echo User chose NVIDIA GPU
 
-call NVGPUTweaks.bat
+rem call NVGPUTweaks.bat
+
+cd "%~dp0"
+powershell.exe ./NVGPUTweaks.ps1
+cd "%~dp0"
+
+goto :end
+
+:GPUSHCEPS
+echo User chose SKIP
+
+cd "%~dp0"
 
 goto :end
 
@@ -543,14 +754,18 @@ goto :eof
 :sysproon
 echo User chose Enable System Profile Tweaks
 
+cd "%~dp0"
 call EnableSystemProfile.bat
+cd "%~dp0"
 
 goto :end
 
 :sysprooff
 echo User chose Disable System Profile Tweaks
 
+cd "%~dp0"
 call DisableSystemProfile.bat
+cd "%~dp0"
 
 goto :end
 
@@ -590,6 +805,7 @@ goto :eof
 :fsoon
 echo User chose Enable FSO
 
+cd "%~dp0"
 call EnableFullscreenOptimizations.bat
 cd "%~dp0"
 
@@ -598,6 +814,7 @@ goto :end
 :fsooff
 echo User chose Disable FSO (HDR OFF)
 
+cd "%~dp0"
 call DisableFullscreenOptimizations.bat
 cd "%~dp0"
 
@@ -634,14 +851,18 @@ goto :eof
 :threadon
 echo User chose Enable Thread DPC
 
+cd "%~dp0"
 call EnableThreadDPC.bat
+cd "%~dp0"
 
 goto :end
 
 :threadoff
 echo User chose Disable Thread DPC
 
+cd "%~dp0"
 call DisableThreadDPC.bat
+cd "%~dp0"
 
 goto :end
 
@@ -671,14 +892,18 @@ goto :eof
 :kdpcon
 echo User chose ENABLE KERNEL DPC TWEAKS
 
+cd "%~dp0"
 call EnableKernelDPCTweaks.bat
+cd "%~dp0"
 
 goto :end
 
 :kdpcoff
 echo User chose DISABLE KERNEL DPC TWEAKS
 
+cd "%~dp0"
 call DisableKernelDPCTweaks.bat
+cd "%~dp0"
 
 goto :end
 
@@ -708,14 +933,18 @@ goto :eof
 :TPOFF
 echo User chose TouchPad DISABLED
 
+cd "%~dp0"
 call DisableTouchPad.bat
+cd "%~dp0"
 
 goto :end
 
 :TPON
 echo User chose TouchPad ENABLED
 
+cd "%~dp0"
 call EnableTouchPad.bat
+cd "%~dp0"
 
 goto :end
 
@@ -738,10 +967,16 @@ ECHO R | powershell.exe ./DisableIntegratedGPU.ps1
 cd "%~dp0"
 
 ECHO R | powershell.exe ./DisablePowerManagement.ps1
+cd "%~dp0"
 
 ECHO R | powershell.exe ./DisableSoundEnhancements.ps1
 cd "%~dp0"
 
+ECHO R | powershell.exe ./44100hz.ps1
+cd "%~dp0"
+
+ECHO R | powershell.exe ./NoSounds.ps1
+cd "%~dp0"
 
 
 echo.
@@ -766,14 +1001,18 @@ goto :eof
 :estore
 echo User chose Enable Microsoft Store
 
+cd "%~dp0"
 call EnableStore.bat
+cd "%~dp0"
 
 goto :end
 
 :dstore
 echo User chose Disable Microsoft Store (BREAKS MINECRAFT)
 
+cd "%~dp0"
 call DisableStore.bat
+cd "%~dp0"
 
 goto :end
 
@@ -806,14 +1045,18 @@ goto :eof
 :istore
 echo User chose Install Microsoft Store
 
+cd "%~dp0"
 call InstallStore.bat
+cd "%~dp0"
 
 goto :end
 
 :ustore
 echo User chose Remove Microsoft Store
 
+cd "%~dp0"
 call RemoveStore.bat
+cd "%~dp0"
 
 goto :end
 
@@ -851,14 +1094,18 @@ goto :eof
 :innerneton
 echo User chose Internet Services ENABLED
 
+cd "%~dp0"
 call EnableServicesInternet.bat
+cd "%~dp0"
 
 goto :end
 
 :innernetoff
 echo User chose Internet Services DISABLED (BREAKS VPN)
 
+cd "%~dp0"
 call DisableServicesInternet.bat
+cd "%~dp0"
 
 goto :end
 
@@ -898,14 +1145,18 @@ goto :eof
 :SVCON
 echo User chose Windows Services ENABLED
 
+cd "%~dp0"
 call EnableServicesWindows.bat
+cd "%~dp0"
 
 goto :end
 
 :SVCOFF
 echo User chose Windows Services DISABLED (MAY BREAK SOME APPS)
 
+cd "%~dp0"
 call DisableServicesWindows.bat
+cd "%~dp0"
 
 goto :end
 
@@ -947,7 +1198,9 @@ goto :end
 :FWOFF
 echo User chose Remove Firewall Rules
 
+cd "%~dp0"
 call RemoveFirewallRules.bat
+cd "%~dp0"
 
 goto :end
 
@@ -987,7 +1240,9 @@ goto :end
 :restartups
 echo User chose Remove StartUp Apps
 
+cd "%~dp0"
 call RemoveStartUpApps.bat
+cd "%~dp0"
 
 goto :end
 
@@ -1027,27 +1282,82 @@ goto :end
 :WIN95ON
 echo User chose Enable Windows 95 Theme
 
+cd "%~dp0"
 call Theme.bat
+cd "%~dp0"
 
 goto :end
 
 :end
 
+
+
+echo.
+echo High-Contrast Theme must be on (Accessibility ^> Contrast themes: On) to fix CTRL+ALT+DEL revert W95 theme bug
+echo 1. Enable High-Contrast Theme (MORE WINDOWS 95 THEME) (FIX CTRL+ALT+DEL REVERT THEME BUG) (Accessibility ^> Contrast themes: On)
+echo 2. Disable High-Contrast Theme (ENABLE DEFAULT AERO) (Accessibility ^> Contrast themes: Off)
+echo 3. SKIP (DEFAULT)
+echo C. Cancel
+echo.
+choice /c 123C /m "Choose an option :"
+
+if 4 EQU %ERRORLEVEL% (
+   echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+   call :HCSKIP
+) else if 2 EQU %ERRORLEVEL% (
+   call :HCOFF
+) else if 1 EQU %ERRORLEVEL% (
+   call :HCON
+) else if 0 EQU %ERRORLEVEL% (
+   echo User bailed out.
+)
+
+goto :eof
+
+:HCOFF
+echo User chose Disable High-Contrast Theme (ENABLE DEFAULT AERO)
+
 cd "%~dp0"
+powershell.exe ./DisableHighContrastTheme.ps1
+cd "%~dp0"
+
+goto :end
+
+:HCON
+echo User chose Enable High-Contrast Theme (MORE WINDOWS 95 THEME)
+
+cd "%~dp0"
+powershell.exe ./EnableHighContrastTheme.ps1
+cd "%~dp0"
+
+goto :end
+
+:HCSKIP
+echo User chose SKIP (DEFAULT)
+
+cd "%~dp0"
+
+goto :end
+
+:end
 
 
 
 echo.
 echo 1. Enable Solid Color Background
-echo 2. Keep Current Wallpaper
+echo 2. Enable Solid Color Background (High Contrast Theme)
+echo 3. Keep Current Wallpaper
 echo C. Cancel
 echo.
-choice /c 12C /m "Choose an option :"
+choice /c 123C /m "Choose an option :"
 
-if 3 EQU %ERRORLEVEL% (
+if 4 EQU %ERRORLEVEL% (
    echo User chose to cancel.
-) else if 2 EQU %ERRORLEVEL% (
+) else if 3 EQU %ERRORLEVEL% (
    call :WALLPAPER
+) else if 2 EQU %ERRORLEVEL% (
+   call :SOLIDHC
 ) else if 1 EQU %ERRORLEVEL% (
    call :SOLID
 ) else if 0 EQU %ERRORLEVEL% (
@@ -1061,16 +1371,25 @@ echo User chose Keep Current Wallpaper
 
 goto :end
 
+:SOLIDHC
+echo User chose Solid Color Background (High Contrast Theme)
+
+cd "%~dp0"
+call WallpaperSolidColorHighContrast.bat
+cd "%~dp0"
+
+goto :end
+
 :SOLID
 echo User chose Solid Color Background
 
+cd "%~dp0"
 call WallpaperSolidColor.bat
+cd "%~dp0"
 
 goto :end
 
 :end
-
-cd "%~dp0"
 
 
 
@@ -1101,13 +1420,16 @@ goto :end
 :VAPORWAVE
 echo User chose Enable Windows 95 Vaporwave Accent Colors
 
+cd "%~dp0"
 call AccentColor.bat
+cd "%~dp0"
+
+rem # CAUSES BLACK SCREEN AT LOGIN
+rem call AeroLite.bat
 
 goto :end
 
 :end
-
-cd "%~dp0"
 
 
 
@@ -1138,7 +1460,9 @@ goto :end
 :96DPI
 echo User chose Force 96 Monitor DPI
 
+cd "%~dp0"
 call DisablePerProcessSystemDPI.bat
+cd "%~dp0"
 
 goto :end
 
@@ -1171,18 +1495,73 @@ goto :eof
 :amddaldram
 echo User chose Enable AMDGPU: DalDramClockChangeLatencyNs tweak (MAY CAUSE BLACK SCREEN AND FLICKERING)
 
-call EnableAMDGPU_DalDramClockChangeLatencyNs.bat
+cd "%~dp0"
+rem call EnableAMDGPU_DalDramClockChangeLatencyNs.bat
+reg import "EnableAMDGPU_DalDramClockChangeLatencyNs.reg"
+cd "%~dp0"
 
 goto :end
 
 :damddaldram
 echo User chose Disable AMDGPU: DalDramClockChangeLatencyNs tweak
 
-call DisableAMDGPU_DalDramClockChangeLatencyNs.bat
+cd "%~dp0"
+rem call DisableAMDGPU_DalDramClockChangeLatencyNs.bat
+reg import "DisableAMDGPU_DalDramClockChangeLatencyNs.reg"
+cd "%~dp0"
 
 goto :end
 
 :skipsters
+echo User chose SKIP
+
+goto :end
+
+:end
+
+
+
+echo.
+echo 1. Enable Foreground Boost (MORE FPS)
+echo 2. Disable Foreground Boost (LOWER LATENCY)
+echo 3. SKIP
+echo C. Cancel
+echo.
+choice /c 123C /m "Choose an option :"
+
+if 4 EQU %ERRORLEVEL% (
+echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+call :scccipsterrzzzs
+) else if 2 EQU %ERRORLEVEL% (
+call :boostoff
+) else if 1 EQU %ERRORLEVEL% (
+call :booston
+) else if 0 EQU %ERRORLEVEL% (
+echo User bailed out.
+)
+
+goto :eof
+
+:booston
+echo User chose Enable Foreground Boost (HIGH FPS)
+
+cd "%~dp0"
+call EnableForegroundBoost.bat
+cd "%~dp0"
+
+goto :end
+
+:boostoff
+echo User chose Disable Foreground Boost (LOWER LATENCY)
+
+cd "%~dp0"
+call DisableForegroundBoost.bat
+cd "%~dp0"
+
+goto :end
+
+:scccipsterrzzzs
 echo User chose SKIP
 
 goto :end
@@ -1219,6 +1598,7 @@ goto :eof
 :vim
 echo User chose Vim
 
+cd "%~dp0"
 call InstallVim.bat
 cd "%~dp0"
 
@@ -1230,6 +1610,7 @@ goto :end
 :note
 echo User chose Notepad++
 
+cd "%~dp0"
 call InstallNotepad++.bat
 cd "%~dp0"
 
@@ -1279,7 +1660,9 @@ goto :eof
 :delterm
 echo User chose Uninstall Windows Terminal
 
+cd "%~dp0"
 call RemoveWindowsTerminal.bat
+cd "%~dp0"
 
 goto :end
 

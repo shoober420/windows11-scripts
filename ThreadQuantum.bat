@@ -46,13 +46,16 @@ echo 1. Latency Configuration (24 HEX) (xbitlabs article)
 echo 2. Performance Configuration (26 HEX) (xbitlabs article)
 echo 3. Latency Configuration (28 HEX) (theoretically)
 echo 4. Performance Configuration (16 HEX) (theoretically)
-echo 5. Default Configuration (2 HEX)
+echo 5. Default Configuration (2 HEX) (RECOMMENDED)
+echo 6. DELETE REGISTRY KEY (NOT RECOMMENDED)
 echo C. Cancel
 echo.
-choice /c 12345C /m "Choose an option :"
+choice /c 123456C /m "Choose an option :"
 
-if 6 EQU %ERRORLEVEL% (
+if 7 EQU %ERRORLEVEL% (
    echo User chose to cancel.
+) else if 6 EQU %ERRORLEVEL% (
+   call :delkeyy
 ) else if 5 EQU %ERRORLEVEL% (
    call :default
 ) else if 4 EQU %ERRORLEVEL% (
@@ -70,31 +73,125 @@ if 6 EQU %ERRORLEVEL% (
 goto :eof
 
 :latencyxbit
-echo User chose Latency (xbitlabs article) (24 Hex = Short, Variable, No foreground boost).
+echo User chose Latency (xbitlabs article) (24 Hex = Short, Variable, No foreground boost)
+
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v "Win32PrioritySeparation" /t REG_DWORD /d "0x00000024" /f
-PAUSE
-exit /b
+
+call DisableForegroundBoost.bat
+
+goto :end
 
 :performancexbit
-echo User chose Performance (xbitlabs article) (26 Hex = Short, Variable, High foreground boost).
+echo User chose Performance (xbitlabs article) (26 Hex = Short, Variable, High foreground boost)
+
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v "Win32PrioritySeparation" /t REG_DWORD /d "0x00000026" /f
-PAUSE
-exit /b
+
+call EnableForegroundBoost.bat
+
+goto :end
 
 :latencytheo
-echo User chose Latency (theoretically) (28 Hex = Short, Fixed, No foreground boost).
+echo User chose Latency (theoretically) (28 Hex = Short, Fixed, No foreground boost)
+
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v "Win32PrioritySeparation" /t REG_DWORD /d "0x00000028" /f
-PAUSE
-exit /b
+
+call DisableForegroundBoost.bat
+
+goto :end
 
 :performancetheo
-echo User chose Performance (theoretically) (16 Hex = Long, Variable, High foreground boost).
+echo User chose Performance (theoretically) (16 Hex = Long, Variable, High foreground boost)
+
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v "Win32PrioritySeparation" /t REG_DWORD /d "0x00000016" /f
-PAUSE
-exit /b
+
+call EnableForegroundBoost.bat
+
+goto :end
 
 :default
-echo User chose Default (2 Hex = Short, Variable, High foreground boost).
+echo User chose Default (2 Hex = Short, Variable, High foreground boost) (RECOMMENDED)
+
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v "Win32PrioritySeparation" /t REG_DWORD /d "0x00000002" /f
+
+call EnableForegroundBoost.bat
+
+goto :end
+
+:delkeyy
+echo User chose DELETE REGISTRY KEY (NOT RECOMMENDED)
+
+reg delete "HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl" /v "Win32PrioritySeparation" /f
+
+call EnableForegroundBoost.bat
+
+goto :end
+
+:end
+
+
+
+echo Priority Control
+echo.
+echo 1. PriorityControl 0 (LATENCY)
+echo 2. PriorityControl 1
+echo 3. PriorityControl 2 (PERFORMANCE) (DEFAULT)
+echo 4. DELETE REGISTRY KEY
+echo 5. SKIP (RECOMMENDED)
+echo C. Cancel
+echo.
+choice /c 12345C /m "Choose an option :"
+
+if 6 EQU %ERRORLEVEL% (
+echo User chose to cancel.
+) else if 5 EQU %ERRORLEVEL% (
+call :shkepeh
+) else if 4 EQU %ERRORLEVEL% (
+call :delkeyyy
+) else if 3 EQU %ERRORLEVEL% (
+call :pc2
+) else if 2 EQU %ERRORLEVEL% (
+call :pc1
+) else if 1 EQU %ERRORLEVEL% (
+call :pc0
+) else if 0 EQU %ERRORLEVEL% (
+echo User bailed out.
+)
+
+goto :eof
+
+:pc0
+echo User chose PriorityControl 0 (LATENCY)
+
+reg add "HKLM\SYSTEM\CurrentControlSet\Control" /v "PriorityControl" /t REG_DWORD /d "0" /f
+
+goto :end
+
+:pc1
+echo User chose PriorityControl 1
+
+reg add "HKLM\SYSTEM\CurrentControlSet\Control" /v "PriorityControl" /t REG_DWORD /d "1" /f
+
+goto :end
+
+:pc2
+echo User chose PriorityControl 2 (PERFORMANCE) (DEFAULT)
+
+reg add "HKLM\SYSTEM\CurrentControlSet\Control" /v "PriorityControl" /t REG_DWORD /d "2" /f
+
+goto :end
+
+:delkeyyy
+echo User chose DELETE REGISTRY KEY (RECOMMENDED)
+
+reg delete "HKLM\SYSTEM\CurrentControlSet\Control" /v "PriorityControl" /f
+
+goto :end
+
+:shkepeh
+echo User chose SKIP (RECOMMENDED)
+
+goto :end
+
+:end
+
 PAUSE
-exit /b

@@ -10,7 +10,9 @@ rem # Disables MTU Discovery, which auto sets MTU value randomly based on traffi
 reg add "HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" /v "EnablePMTUDiscovery" /t REG_DWORD /d "0" /f
 
 netsh interface ipv4 set subinterface "Wi-Fi" mtu=1500 store=persistent
+netsh interface ipv4 set subinterface "Wi-Fi 2" mtu=1500 store=persistent
 netsh interface ipv4 set subinterface "Ethernet" mtu=1500 store=persistent
+netsh interface ipv4 set subinterface "Ethernet 2" mtu=1500 store=persistent
 
 TIMEOUT 5
 
@@ -28,13 +30,19 @@ set /a MTU=1500
 echo %MTU%
 
 netsh interface ipv4 set subinterface "Wi-Fi" mtu=%MTU% store=persistent
+netsh interface ipv4 set subinterface "Wi-Fi 2" mtu=%MTU% store=persistent
 netsh interface ipv4 set subinterface "Ethernet" mtu=%MTU% store=persistent
+netsh interface ipv4 set subinterface "Ethernet 2" mtu=%MTU% store=persistent
 
 netsh interface ipv4 set subinterface "Wi-Fi" minmtu=%MTU% store=persistent
+netsh interface ipv4 set subinterface "Wi-Fi 2" minmtu=%MTU% store=persistent
 netsh interface ipv4 set subinterface "Ethernet" minmtu=%MTU% store=persistent
+netsh interface ipv4 set subinterface "Ethernet 2" minmtu=%MTU% store=persistent
 
 netsh interface ipv4 set subinterface "Wi-Fi" maxmtu=%MTU% store=persistent
+netsh interface ipv4 set subinterface "Wi-Fi 2" maxmtu=%MTU% store=persistent
 netsh interface ipv4 set subinterface "Ethernet" maxmtu=%MTU% store=persistent
+netsh interface ipv4 set subinterface "Ethernet 2" maxmtu=%MTU% store=persistent
 
 rem # FastSendDatagramThreshold / FastCopyReceiveThreshold should match MTU value in decimal, not hexadecimal (usually 1472)
 rem # https://docs.oracle.com/cd/E13924_01/coh.340/e13818/perftune.htm

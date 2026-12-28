@@ -153,6 +153,10 @@ rem # Taskbar size
 rem # 0 = Small / 1 = Default / 2 = Large
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "TaskbarSi" /t REG_DWORD /d "0" /f
 
+rem # Taskbar size (296XX BUILDS)
+rem # 0 = Default / 1 = Small
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "TaskbarSize" /t REG_DWORD /d "1" /f
+
 rem # Small Taskbar icons
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "TaskbarSmallIcons" /t REG_DWORD /d "1" /f
 

@@ -8,6 +8,8 @@ rem # !!! WARNING !!!
 
 rem # Run EnableUI.bat to restore UI apps
 
+rem # FIXES CrossDeviceResume.exe ERROR AFTER LOGIN
+
 PAUSE
 
 net stop AppXSvc

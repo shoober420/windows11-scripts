@@ -41,6 +41,9 @@ cd "%~dp0"
 call EnablePowerShell.bat
 cd "%~dp0"
 
+call SetACL.bat
+cd "%~dp0"
+
 call EnableTLS1.2.bat
 cd "%~dp0"
 
@@ -56,7 +59,8 @@ cd "%~dp0"
 call GPUTweaks.bat
 cd "%~dp0"
 
-call HardDrive_Tweaks.bat
+rem call HardDrive_Tweaks.bat
+powershell ./HardDrive_Tweaks.ps1
 cd "%~dp0"
 
 call USBTweaks.bat
@@ -199,14 +203,24 @@ goto :eof
 :AMD
 echo User chose AMD GPU
 
-call AMDGPUTweaks.bat
+rem call AMDGPUTweaks.bat
+
+cd "%~dp0"
+powershell.exe ./AMDGPUTweaks.ps1
+cd "%~dp0"
+
+
 
 goto :end
 
 :NV
 echo User chose NVIDIA GPU
 
-call NVGPUTweaks.bat
+rem call NVGPUTweaks.bat
+
+cd "%~dp0"
+ECHO R | powershell.exe ./NVGPUTweaks.ps1
+cd "%~dp0"
 
 goto :end
 

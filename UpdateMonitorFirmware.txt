@@ -1,0 +1,8 @@
+Update Monitor Firmware
+
+download monitor Firmware (RECOMMENDED)
+copy to usb stick and manually install them
+
+download Dell Display and Peripheral Manager (NOT RECOMMENDED) (BLOAT)
+ - Connect USB upstream cable from the monitor to the PC
+ - https://www.dell.com/support/product-details/en-us/product/dell-display-peripheral-manager/drivers

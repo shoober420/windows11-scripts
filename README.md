@@ -1,10 +1,34 @@
-# Windows Scripts
+# Windows 11 Scripts
 
 Its not only about FPS, but also latency.
 
 ----------------------------------------------------------
 
-AV software is bloat, DisableWindowsDefender.bat and SecuritySettings.bat are NOT viruses. (Disabler.AME!MTB, Ulthar, Sabsik, Wacatac, and Kepavll!rfn FALSE POSITIVES)
+These scripts contain **NO VIRUSES**
+
+**FALSE POSITIVES**:
+- trojan.pantera/alien
+- trojan.killav
+  - DisableWindowsDefender.bat
+- Trojan:Script/Wacatac.B!ml
+  - Advanced_Install.bat
+  - Expert_Install.bat
+  - WallpaperSolidColorHighContrast.bat
+  - DisableSoundEnhancements.ps1
+  - DisableDWM.bat
+  - dwminit.bat
+  - SystemApps.bat
+  - AMD_GPUScaling.ps1
+- BehavesLike.Backdoor.zq
+  - DeleteCache+Logs.bat
+- Disabler.AME!MTB
+- Ulthar
+- Sabsik
+- Kepavll!rfn
+
+----------------------------------------------------------
+
+AV software is bloat, stop downloading viruses.
 
 Windows Firewall is bloat, use router firewall.
 
@@ -18,17 +42,17 @@ Right click > Run as administrator
 
 ----------------------------------------------------------
 
+NOTE: Some MotherBoards require Intel SpeedStep and Intel Turbo Boost enabled in BIOS to get max CPU clock speed
+
+NOTE: Perform a WinRE > Troubleshoot > "Reset this PC" after every new Windows Canary build update to avoid borking WMI
+
+NOTE: Disable Windows Defender before running Advanced_Install.bat or some script actions will be blocked
+
 NOTE: Reinstall Windows from USB ISO to fully restore apps, registry, and original settings
 
-NOTE: Doing a "Refresh your PC: Local reinstall" will NOT install deleted Windows apps and NOT restore original registry fully, "Cloud download" option recommended if USB ISO unavailable
+NOTE: Reset this PC > "Local reinstall" will NOT install deleted Windows apps and NOT restore original registry fully, "Cloud download" option recommended if USB ISO unavailable
 
 **Each installation choice has its own batch script for easy setup**
-
-**Advanced Installation Video Tutorial:**
-https://youtu.be/YNqtGV2IZqc?si=1cAnEc_uCMp0Yho6
-
-**Expert Installation Video Tutorial:**
-COMING SOON
 
 # Minimal_Install.bat
  - EnablePowerShell.bat
@@ -160,6 +184,8 @@ Make sure to disable any unused network adapters under Device Manager, or script
 
 # Expert Install Instructions
 
+MUST USE PsExec WITH Expert_Install.bat WHEN SAFE MODE IS BORKED
+
 Update BIOS
 
 Update TPM
@@ -192,6 +218,10 @@ Install Intel DSA (Driver Support Assistant)
  - Download (https://www.intel.com/content/www/us/en/support/detect.html)
  - Check for updates with Intel DSA
 
+Install Dell Display and Peripheral Manager (DDPM)
+ - Download (https://www.dell.com/support/product-details/en-us/product/dell-display-peripheral-manager/drivers)
+ - Check for updates with Intel DDPM
+
 RESTART (hold SHIFT while restarting)
 
 Troubleshoot > Advanced options > Startup Settings > Restart > 7) Disable driver signature enforcement
@@ -208,6 +238,11 @@ Update Video Drivers
 
  - Intel 7th-10th Gen Processor Video Drivers: https://www.intel.com/content/www/us/en/download/776137/intel-7th-10th-gen-processor-graphics-windows.html
 
+Download latest sound drivers
+ - https://www.toppingaudio.com/downloads
+  + REQUIRED FOR ASIO (Audio Stream Input/Output)
+  + ASIO IS RECOMMENDED OVER WASAPI (Windows Audio Session API)
+
  - Windows Insider Canary Blog: https://blogs.windows.com/windows-insider/
 
 RESTART
@@ -221,6 +256,7 @@ RESTART
 
 Install DirectX End-User Runtime Web Installer (dxwebsetup.exe)
 - Download (https://www.microsoft.com/en-us/download/details.aspx?id=35)
+- OFFLINE INSTALLER (https://www.microsoft.com/en-us/download/details.aspx?id=8109)
 
 Install SetACL
  - Download (https://helgeklein.com/download/)
@@ -228,6 +264,9 @@ Install SetACL
 
 Download SetTimerResolution
  - https://github.com/valleyofdoom/TimerResolution
+
+Download PsExec (Process Execution)
+ - https://learn.microsoft.com/en-us/sysinternals/downloads/psexec
 
 Download Winget
  - InstallWinget.bat
@@ -353,7 +392,7 @@ DisableWindowsUpdate.bat / EnableWindowsUpdate.bat (required for DISM)
 
 DisableWMI.bat / EnableWMI.bat (needed for powershell and systeminfo)
 
-DisableUI.bat / EnableUI.bat
+DisableUI.bat / EnableUI.bat (Disabling GUI FIXES CrossDeviceResume.exe ERROR AFTER LOGIN)
 
 DisableStore.bat / EnableStore.bat
 
@@ -413,7 +452,7 @@ WinInsiderBuildUpdateChecklist.txt (instructions for when a new Windows Insider 
 
 SetTimerResolution.bat (script needed to launch SetTimerResolution.exe at boot)
 
-DisableEventTraceSessions.bat (disable logs) (must run in SAFE MODE after using SetACL.bat)
+DisableEventTraceSessions.bat / EnableEventTraceSessions.bat (BORKS WINGET) (disable logs) (must run in SAFE MODE after using SetACL.bat)
 
 DDU.txt (Display Drivers Uninstaller)
 
@@ -465,13 +504,13 @@ Steam.bat (minimal and bloatless Steam launch script)
 
 MouseAccelFix.bat
 
-NetworkTweaks.bat (Recommened to run DNS.ps1 for optimal DNS settings)
+NetworkTweaks.bat / NetworkTweaks.ps1 (Recommened to run DNS.ps1 for optimal DNS settings)
 
 ComputerName.bat (change computer name and Hostname)
 
 RAMTweaks.bat
 
-NVGPUTweaks.bat
+NVGPUTweaks.bat / NVGPUTweaks.ps1
 
 ThreadQuantum.bat
 
@@ -479,9 +518,9 @@ Date+TimeShow.bat / Date+TimeHide.bat (show or hide taskbar date and time on bot
 
 InstallChocolatey.bat
 
-CPUTweaks.bat
+CPUTweaks.bat / CPUTweaks.ps1
 
-GPUTweaks.bat
+GPUTweaks.bat / GPUTweaks.ps1
 
 UseLargePages.bat (add user programs to enable Large Pages for them)
 
@@ -514,8 +553,6 @@ LaunchMultimediaProperties.bat
 LaunchSystemProperties.bat
 
 LaunchDeviceManager.bat
-
-HDR_Switch.vbs
 
 LaunchControlPanel.bat
 
@@ -625,9 +662,9 @@ DisablePowerManagement.ps1
 
 TestModeOn.bat / TestModeOff.bat
 
-AMDGPUTweaks.bat
+AMDGPUTweaks.bat / AMDGPUTweaks.ps1
 
-DisableBitLocker.bat (Installing Windows 11 without TPM and SecureBoot in Rufus is required to fully disable BitLocker)
+DisableBitLocker.bat / EnableBitLocker.bat (Installing Windows 11 without TPM and SecureBoot in Rufus is required to fully disable BitLocker)
 
 DownloadFile.ps1
 
@@ -639,7 +676,7 @@ DisableTLS1.2.bat / EnableTLS1.2.bat (TLS1.2 required for Windows Update and DIS
 
 SecuritySettings.bat
 
-DisableTPM+SecureBoot.bat (MUST BE LAUNCHED BEFORE WINDOWS 11 INSTALLATION TO DISABLE TPM AND SECUREBOOT) (TPM MUST BE ON IN BIOS FOR NEW WINDOWS UPDATE CANARY BUILDS TO INSTALL) (TPM AND SECUREBOOT MUST BE DISABLED TO DO A WINRE "RESET THIS PC" WITHOUT A RECOVERY KEY BEING NEEDED) (DISABLE TPM AND SECUREBOOT IN BIOS BEFORE MODIFIED RUFUS FRESH WINDOWS INSTALL) (TPM AND SECUREBOOT ARE USED WITH WINDOWS PIN LOGIN, DONT TPM.MSC > CLEAR TPM, BORKS LOGIN)
+DisableTPM+SecureBoot.bat / EnableTPM+SecureBoot.bat (MUST BE LAUNCHED BEFORE WINDOWS 11 INSTALLATION TO DISABLE TPM AND SECUREBOOT) (TPM MUST BE ON IN BIOS FOR NEW WINDOWS UPDATE CANARY BUILDS TO INSTALL) (TPM AND SECUREBOOT MUST BE DISABLED TO DO A WINRE "RESET THIS PC" WITHOUT A RECOVERY KEY BEING NEEDED) (DISABLE TPM AND SECUREBOOT IN BIOS BEFORE MODIFIED RUFUS FRESH WINDOWS INSTALL) (TPM AND SECUREBOOT ARE USED WITH WINDOWS PIN LOGIN, DONT TPM.MSC > CLEAR TPM, BORKS LOGIN)
 
 ShowFileExtensions.bat
 
@@ -647,11 +684,14 @@ ReplaceFooWithFoo.ps1 (useful for debugging)
 
 DisableOverlays.bat / EnableOverlays.bat (IF CRASHING, FLICKERING, AND PERFORMANCE DECREASES, RUN EnableOverlays.bat)
 
-HardDrive_Tweaks.bat
+HardDrive_Tweaks.bat / HardDrive_Tweaks.ps1
 
-USBTweaks.bat
+USBTweaks.bat / USBTweaks.ps1
 
-DisableAMDGPU_DalDramClockChangeLatencyNs.bat / EnableAMDGPU_DalDramClockChangeLatencyNs.bat (disable if screen flickering occurs)
+DisableAMDGPU_DalDramClockChangeLatencyNs.bat / 
+DisableAMDGPU_DalDramClockChangeLatencyNs.reg / EnableAMDGPU_DalDramClockChangeLatencyNs.bat / 
+EnableAMDGPU_DalDramClockChangeLatencyNs.reg
+ (disable if screen flickering occurs)
 
 DisableClearPageFileAtShutdown.bat / EnableClearPageFileAtShutdown.bat (long restarts and shut downs with large page file sizes when enabled)
 
@@ -711,7 +751,7 @@ TimerTweaks.bat
 
 AMDAdrenalinSettings.txt
 
-DisableHDR.bat / EnableHDR.bat
+DisableHDR.bat / DisableHDR.ps1 / EnableHDR.bat / EnableHDR.ps1
 
 DisableIntegratedGPU.ps1
 
@@ -759,7 +799,7 @@ DisableScheduledTasks.bat
 
 BCDEDIT_Tweaks.bat
 
-DWM_Tweaks.bat
+DWM_Tweaks.bat / DWM_Tweaks.ps1
 
 DisableSerializeTimerExpiration.bat / EnableSerializeTimerExpiration.bat
 
@@ -767,7 +807,7 @@ DisableThreadDPC.bat / EnableThreadDPC.bat
 
 DisableDistributeTimers.bat / EnableDistributeTimers.bat
 
-DisableGPUPreemption.bat / EnableGPUPreemption.bat (HAGS REQUIRES GPU PREEMPTION)
+DisableGPUPreemption.bat / EnableGPUPreemption.bat / DisableGPUPreemption.ps1 / EnableGPUPreemption.ps1 (HAGS REQUIRES GPU PREEMPTION)
 
 ResourceSets.reg
 
@@ -878,6 +918,62 @@ StorAHCI.bat
 SetResolution.bat
 
 dwminit.bat
+
+LaunchDisplayAdapterProperties.bat
+
+LaunchDiskManagement.bat
+
+foobar2000.txt
+
+AeroLite.bat
+
+LaunchScreensaver.bat
+
+WinRE.bat
+
+DisableKMS.bat / EnableKMS.bat
+
+DisableForegroundBoost.bat / EnableForegroundBoost.bat
+
+alsoft.ini
+
+DisableAMDCrashDefender.bat / EnableAMDCrashDefender.bat
+
+makepkg.conf (for MSYS2)
+
+DisableWof.bat / EnableWof.bat
+
+DisableUnionFS.bat / EnableUnionFS.bat
+
+PsExec.bat (USED WHEN SAFE MODE IS BORKED FOR EXPERT_INSTALL.BAT)
+
+AMD_ReBAR.ps1
+
+DisableAMDSwapEffect.ps1 / EnableAMDSwapEffect.ps1
+
+FixUSBTethering.bat
+
+44100hz.ps1 (requires SoundVolumeView.exe)
+
+NoSounds.ps1
+
+AMDGPU_Boost_Upscaling_DISABLE.reg / AMDGPU_Boost_Upscaling_ENABLE.reg
+
+UpdateMonitorFirmware.txt
+
+AMDGPU_Preemption_DISABLE.reg / AMDGPU_Preemption_ENABLE.reg
+
+DisableWavesMaxxAudio.bat / EnableWavesMaxxAudio.bat
+
+768p240hz.ps1 / 960p240hz.ps1 / 1080p240hz.ps1
+
+DisableHighContrastTheme.ps1 / EnableHighContrastTheme.ps1 (FIXES THEME REVERTING WHEN USING CTRL+ALT+DEL)
+
+DisablePriority.bat
+
+DisableAuditLevel.bat
+
+DisableCaptureService.bat / EnableCaptureService.bat (REQUIRED BY SHADERGLASS)
 
 # Credits
 - https://www.elevenforum.com/members/garlin.5387

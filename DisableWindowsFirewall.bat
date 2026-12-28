@@ -1,6 +1,12 @@
 rem # Disable Windows Firewall
 rem # Windows Firewall is bloat, use router firewall
 
+rem # Expert_Install.bat (PsExec) WHEN SAFE MODE IS BORKED
+
+rem # LAUNCH DisableWindowsFirewall.bat AFTER Advanced_Install.bat WHEN SAFE MODE IS BORKED (Expert_Install.bat PSExec)
+
+PAUSE
+
 net stop mpssvc
 net stop BFE
 net stop wtd

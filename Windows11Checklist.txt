@@ -1,5 +1,7 @@
  Run windows update
 
+ Some MotherBoards require Intel SpeedStep and Intel Turbo Boost enabled in BIOS to get max CPU clock speed
+
 Download
  - BIOS update for motherboard
  - TPM update for motherboard
@@ -7,9 +9,11 @@ Download
  - AMD Adrenalin Software
  - Intel Driver & support assistant (Intel DSA) / Intel Wireless Bluetooth - Intel PROSet/Wireless WiFi
  - Intel Chipset INF Utility (https://www.intel.com/content/www/us/en/download/19347/chipset-inf-utility.html)
+ - Dell Display and Peripheral Manager (Intel DDPM) (https://www.dell.com/support/product-details/en-us/product/dell-display-peripheral-manager/drivers)
  - Intel Serial IO Driver (https://www.intel.com/content/www/us/en/download/773396/intel-serial-io-driver-for-windows-10-64-bit-windows-11-for-the-intel-nuc-11-pro-kits-mini-pcs-nuc11tn.html)
  - Intel Killer Performance Suite (https://www.intel.com/content/www/us/en/download/19779/intel-killer-performance-suite.html)
  - Audio drivers
+ - Topping DAC Drivers (https://www.toppingaudio.com/downloads)
  - WiFi drivers (or disable if on wired connection)
  - QuickCPU (https://coderbag.com/product/quickcpu)
  - Notepad++ (text editor)
@@ -520,7 +524,8 @@ Change .txt, .cfg, .ini, and .log icons
  +++ NEVER disable AudioEndpointBuilder, breaks sound and audio
  +++ NEVER disable DcomLaunch (DCOM Server Process Launcher), causes black screen forever loading after boot, requires WinRE***
  +++ NEVER disable RpcEptMapper (RPC Endpoint Mapper), causes black screen forever loading after boot, requires WinRE***
-+++ NEVER disable RpcSs (Remote Procedure Call RPC), causes black screen forever loading after boot, requires WinRE***
+ +++ NEVER disable RpcSs (Remote Procedure Call RPC), causes black screen forever loading after boot, requires WinRE***
+ ++++ NEVER DISABLE RDYBOOST (READYBOOST) (REQUIRES WinRE**) (DEFAULT START: BOOT 0)
 
 
 

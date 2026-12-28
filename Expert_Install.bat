@@ -38,11 +38,41 @@ rem # https://github.com/CrackedStuffEZ
 
 rem # Launches scripts to disable Windows Defender and other security features
 
-rem # Recommended to launch in SAFE MODE
+rem # Recommended to launch in SAFE MODE or PsExec
 
-rem # MUST RUN StartUpBATs.bat AFTER RUNNING SCRIPT TO FIX LAGGY STARTMENU AFTER REBOOT
+rem # USE ALTERNATE DIRECTORY PATH IN SETACL.BAT WHEN USING WITH PSEXEC
+rem # MUST RUN Expert_Install.bat (PsExec) before Advanced_Install.bat WHEN SAFE MODE IS BORKED
+rem # MUST RUN DisableWindowsFirewall.bat and DisableEventTraceSessions.bat after Expert_Install.bat (PsExec)
+
+rem # DISABLING Event Trace Sessions BORKS WINGET
 
 PAUSE
+
+
+
+@echo off
+
+echo. ARE YOU USING PsExec?
+echo 1. PsExec RUNNING
+echo 2. NO PsExec (SKIP)
+echo C. Cancel
+echo.
+choice /c 123C /m "Choose an option :"
+
+if 3 EQU %ERRORLEVEL% (
+echo User chose to cancel.
+) else if 2 EQU %ERRORLEVEL% (
+call :skebp
+) else if 1 EQU %ERRORLEVEL% (
+call :psexec
+) else if 0 EQU %ERRORLEVEL% (
+echo User bailed out.
+)
+
+goto :eof
+
+:psexec
+echo User chose PsExec RUNNING
 
 cd "%~dp0"
 
@@ -52,13 +82,52 @@ cd "%~dp0"
 call DisableWindowsDefender.bat
 cd "%~dp0"
 
-call DisableWindowsFirewall.bat
+call DisableWebThreatDefense.bat
 cd "%~dp0"
 
 call DisableWindowsSecurityCenter.bat
 cd "%~dp0"
 
-call DisableEventTraceSessions.bat
+rem # BORKS WINGET (LAUNCH AFTER RUNNING Advanced_Install.bat)
+rem call DisableEventTraceSessions.bat
+rem cd "%~dp0"
+
+rem # BORKS WINGET (LAUNCH AFTER RUNNING Advanced_Install.bat)
+rem call DisableWindowsFirewall.bat
+rem cd "%~dp0"
+
+goto :enddd
+
+
+
+:skebp
+echo User chose NO PsExec (SKIP)
+
+goto :endd
+
+:endd
+
+
+
+@echo on
+
+
+
+cd "%~dp0"
+
+call SetACL.bat
+cd "%~dp0"
+
+call DisableWindowsDefender.bat
+cd "%~dp0"
+
+call DisableWebThreatDefense.bat
+cd "%~dp0"
+
+call DisableWindowsFirewall.bat
+cd "%~dp0"
+
+call DisableWindowsSecurityCenter.bat
 cd "%~dp0"
 
 call DisableSAM.bat
@@ -91,6 +160,9 @@ cd "%~dp0"
 call DisableAppX.bat
 cd "%~dp0"
 
+call DisableSENS.bat
+cd "%~dp0"
+
 call NoConnectedUser.bat
 cd "%~dp0"
 
@@ -106,6 +178,53 @@ cd "%~dp0"
 
 
 @echo off
+
+
+
+echo.
+echo 1. Disable GUI (fixes CrossDeviceResume.exe error after login)
+echo 2. Enable GUI
+echo 3. SKIP
+echo C. Cancel
+echo.
+choice /c 123C /m "Choose an option :"
+
+if 4 EQU %ERRORLEVEL% (
+echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+call :shhhkepp
+) else if 2 EQU %ERRORLEVEL% (
+call :engui
+) else if 1 EQU %ERRORLEVEL% (
+call :disgui
+) else if 0 EQU %ERRORLEVEL% (
+echo User bailed out.
+)
+
+goto :eof
+
+:disgui
+echo User chose Disable GUI (fixes CrossDeviceResume.exe error after login)
+
+cd "%~dp0"
+call DisableUI.bat
+
+goto :end
+
+:engui
+echo User chose Enable GUI
+
+cd "%~dp0"
+call EnableUI.bat
+
+goto :end
+
+:shhhkepp
+echo User chose SKIP
+
+goto :end
+
+:end
 
 
 
@@ -206,6 +325,194 @@ echo User chose SKIP
 goto :end
 
 :end
+
+
+
+echo.
+echo 1. Disable KMS (RECOMMENDED FOR HOME)
+echo 2. Enable KMS (RECOMMENDED FOR CORPORATE)
+echo 3. SKIP
+echo C. Cancel
+echo.
+choice /c 123C /m "Choose an option :"
+
+if 4 EQU %ERRORLEVEL% (
+echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+call :scccipsterrzzzss
+) else if 2 EQU %ERRORLEVEL% (
+call :kmson
+) else if 1 EQU %ERRORLEVEL% (
+call :kmsoff
+) else if 0 EQU %ERRORLEVEL% (
+echo User bailed out.
+)
+
+goto :eof
+
+:kmsoff
+echo User chose Disable KMS (RECOMMENDED FOR HOME)
+
+call DisableKMS.bat
+
+goto :end
+
+:kmson
+echo User chose Enable KMS (RECOMMENDED FOR CORPORATE)
+
+call EnableKMS.bat
+
+goto :end
+
+:scccipsterrzzzss
+echo User chose SKIP
+
+goto :end
+
+:end
+
+
+
+echo.
+echo 1. Disable Windows Overlay Filter (WOF)
+echo 2. Enable Windows Overlay Filter (WOF)
+echo 3. SKIP
+echo C. Cancel
+echo.
+choice /c 123C /m "Choose an option :"
+
+if 4 EQU %ERRORLEVEL% (
+echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+call :scccipsterrzzzsss
+) else if 2 EQU %ERRORLEVEL% (
+call :wofon
+) else if 1 EQU %ERRORLEVEL% (
+call :wofoff
+) else if 0 EQU %ERRORLEVEL% (
+echo User bailed out.
+)
+
+goto :eof
+
+:wofoff
+echo User chose Disable KMS (RECOMMENDED FOR HOME)
+
+call DisableWof.bat
+
+goto :end
+
+:wofon
+echo User chose Enable KMS (RECOMMENDED FOR CORPORATE)
+
+call EnableWof.bat
+
+goto :end
+
+:scccipsterrzzzsss
+echo User chose SKIP
+
+goto :end
+
+:end
+
+
+
+echo.
+echo 1. Disable UnionFS
+echo 2. Enable UnionFS
+echo 3. SKIP
+echo C. Cancel
+echo.
+choice /c 123C /m "Choose an option :"
+
+if 4 EQU %ERRORLEVEL% (
+echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+call :scccipsterrzzzssss
+) else if 2 EQU %ERRORLEVEL% (
+call :ufson
+) else if 1 EQU %ERRORLEVEL% (
+call :ufsoff
+) else if 0 EQU %ERRORLEVEL% (
+echo User bailed out.
+)
+
+goto :eof
+
+:ufsoff
+echo User chose Disable KMS (RECOMMENDED FOR HOME)
+
+call DisableUnionFS.bat
+
+goto :end
+
+:ufson
+echo User chose Enable KMS (RECOMMENDED FOR CORPORATE)
+
+call EnableUnionFS.bat
+
+goto :end
+
+:scccipsterrzzzssss
+echo User chose SKIP
+
+goto :end
+
+:end
+
+
+
+echo.
+echo Event Trace Sessions
+echo.
+echo 1. Disable Event Trace Sessions (BORKS WINGET)
+echo 2. Enable Event Trace Sessions
+echo 3. SKIP
+echo C. Cancel
+echo.
+choice /c 1234C /m "Choose an option :"
+
+if 4 EQU %ERRORLEVEL% (
+echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+call :skupe
+) else if 2 EQU %ERRORLEVEL% (
+call :enets
+) else if 1 EQU %ERRORLEVEL% (
+call :disets
+) else if 0 EQU %ERRORLEVEL% (
+echo User bailed out.
+)
+
+goto :eof
+
+:disets
+echo User chose Disable Event Trace Sessions
+
+cd "%~dp0"
+call DisableEventTraceSessions.bat
+
+goto :end
+
+:ensets
+echo User chose Enable Event Trace Sessions
+
+cd "%~dp0"
+call EnableEventTraceSessions.bat
+
+goto :end
+
+:skupe
+echo User Chose SKIP
+
+goto :end
+
+:end
+
+
+
+:enddd
 
 
 

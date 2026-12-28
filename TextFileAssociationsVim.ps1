@@ -10,7 +10,8 @@ $exts=@(
         "ini",
         "log",
         "ltx",
-        "txt")
+        "txt",
+        "conf")
 echo "## setting up file associations"
 foreach ($ext in $exts){
 	$extfile=$ext+"file"

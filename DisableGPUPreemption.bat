@@ -10,6 +10,17 @@ rem # !!! WARNING !!!
 
 rem # https://www.youtube.com/watch?v=B-3JgtuurhQ
 
+
+
+rem # PREEMPTION LEVEL
+rem # 0: None / DMA Buffer - Preemption occurs only at the boundary of a command buffer. Tasks cannot be stopped mid-execution
+rem # 1:	Primitive - Preemption occurs between graphics primitives (triangles, lines)
+rem # 2: Triangle - Specific variation of primitive-level scheduling tailored for rasterization
+rem # 3:	Thread / Instruction Level - Hardware can stop mid-execution at the machine-instruction level, execution context is swapped to GPU memory
+rem # 4: Mid-Pixel / Hardware Page Fault - Maximum granularity; can interrupt midway through processing pixel operations
+
+
+
 PAUSE
 
 rem # Enable and start WMI

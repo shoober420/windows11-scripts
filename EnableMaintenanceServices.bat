@@ -95,4 +95,8 @@ call EnableStore.bat
 
 call EnableUI.bat
 
+call EnableWindowsFirewall.bat
+
+call EnableEventTraceSessions.bat
+
 PAUSE

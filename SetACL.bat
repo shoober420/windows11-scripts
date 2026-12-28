@@ -4,9 +4,18 @@ rem # Requires SetACL.exe (https://helgeklein.com/download/)
 
 rem # Make sure SetACL zip archive is extracted correctly in your Downloads directory
 
+rem # USE ALTERNATE DIRECTORY PATH WHEN USING PSEXEC
+
 PAUSE
 
+
+
 cd "%USERPROFILE%\Downloads\SetACL (executable version)\64 bit"
+
+rem # ALTERNATE DIRECTORY FOR PsExec
+rem cd "C:\Users\:USER:\Downloads\SetACL (executable version)\64 bit"
+
+
 
 SetACL.exe -on "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\TrustedInstaller" -ot reg -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\TrustedInstaller" -ot reg -actn ace -ace "n:Administrators;p:full"
@@ -32,6 +41,9 @@ SetACL.exe -on "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\wscsvc" -ot
 SetACL.exe -on "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\SamSs" -ot reg -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\SamSs" -ot reg -actn ace -ace "n:Administrators;p:full"
 
+
+SetACL.exe -on "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\WdBoot" -ot reg -actn trustee -trst "n1:Administrators;ta:remtrst;w:dacl"
+SetACL.exe -on "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\WdBoot" -ot reg -actn trustee -trst "n1:Administrators;ta:remtrst;w:dacl" -rec cont_obj
 SetACL.exe -on "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\WdBoot" -ot reg -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\WdBoot" -ot reg -actn ace -ace "n:Administrators;p:full"
 
@@ -306,31 +318,92 @@ SetACL.exe -on "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\AppID\slui.exe" -ot reg -act
 SetACL.exe -on "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Search\Gathering Manager" -ot reg -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Search\Gathering Manager" -ot reg -actn ace -ace "n:Administrators;p:full"
 
-SetACL.exe -on "C:\Windows\System32\dwm.exe" -ot file -actn setowner -ownr n:"n:Administrators"
+SetACL.exe -on "C:\Windows\System32\dwm.exe" -ot file -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "C:\Windows\System32\dwm.exe" -ot file -actn ace -ace "n:Administrators;p:full"
 
-SetACL.exe -on "C:\Windows\System32\Windows.UI.logon.dll" -ot file -actn setowner -ownr n:"n:Administrators"
+SetACL.exe -on "C:\Windows\System32\Windows.UI.logon.dll" -ot file -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "C:\Windows\System32\Windows.UI.logon.dll" -ot file -actn ace -ace "n:Administrators;p:full"
 
-SetACL.exe -on "C:\Windows\System32\dwminit.dll" -ot file -actn setowner -ownr n:"n:Administrators"
+SetACL.exe -on "C:\Windows\System32\dwminit.dll" -ot file -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "C:\Windows\System32\dwminit.dll" -ot file -actn ace -ace "n:Administrators;p:full"
 
-SetACL.exe -on "C:\Windows\System32\dwmapi.dll" -ot file -actn setowner -ownr n:"n:Administrators"
+SetACL.exe -on "C:\Windows\System32\dwmapi.dll" -ot file -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "C:\Windows\System32\dwmapi.dll" -ot file -actn ace -ace "n:Administrators;p:full"
 
-SetACL.exe -on "C:\Windows\System32\dwmcore.dll" -ot file -actn setowner -ownr n:"n:Administrators"
+SetACL.exe -on "C:\Windows\System32\dwmcore.dll" -ot file -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "C:\Windows\System32\dwmcore.dll" -ot file -actn ace -ace "n:Administrators;p:full"
 
-SetACL.exe -on "C:\Windows\System32\dwmghost.dll" -ot file -actn setowner -ownr n:"n:Administrators"
+SetACL.exe -on "C:\Windows\System32\dwmghost.dll" -ot file -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "C:\Windows\System32\dwmghost.dll" -ot file -actn ace -ace "n:Administrators;p:full"
 
-SetACL.exe -on "C:\Windows\System32\dwmredir.dll" -ot file -actn setowner -ownr n:"n:Administrators"
+SetACL.exe -on "C:\Windows\System32\dwmredir.dll" -ot file -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "C:\Windows\System32\dwmredir.dll" -ot file -actn ace -ace "n:Administrators;p:full"
 
-SetACL.exe -on "C:\Windows\System32\dwmscene.dll" -ot file -actn setowner -ownr n:"n:Administrators"
+SetACL.exe -on "C:\Windows\System32\dwmscene.dll" -ot file -actn setowner -ownr "n:Administrators"
 SetACL.exe -on "C:\Windows\System32\dwmscene.dll" -ot file -actn ace -ace "n:Administrators;p:full"
 
-SetACL.exe -on "C:\Windows\Resources" -ot file -actn setowner -ownr n:"n:Administrators" -rec cont_obj
+SetACL.exe -on "C:\Windows\Resources" -ot file -actn setowner -ownr "n:Administrators" -rec cont_obj
 SetACL.exe -on "C:\Windows\Resources" -ot file -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "C:\Windows\System32\DriverStore\FileRepository\amdfendr.inf_amd64_7da15bd9af6a450f" -ot file -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "C:\Windows\System32\DriverStore\FileRepository\amdfendr.inf_amd64_7da15bd9af6a450f" -ot file -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "C:\Windows\System32\DriverStore\FileRepository\amdfendr.inf_amd64_fbce97352464e3d7" -ot file -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "C:\Windows\System32\DriverStore\FileRepository\amdfendr.inf_amd64_fbce97352464e3d7" -ot file -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender" -ot file -actn trustee -trst "n1:Administrators;ta:remtrst;w:dacl"
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender" -ot file -actn trustee -trst "n1:Administrators;ta:remtrst;w:dacl" -rec cont_obj
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender" -ot file -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender" -ot file -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender\Platform" -ot file -actn trustee -trst "n1:Administrators;ta:remtrst;w:dacl"
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender\Platform" -ot file -actn trustee -trst "n1:Administrators;ta:remtrst;w:dacl" -rec cont_obj
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender\Platform" -ot file -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender\Platform" -ot file -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0" -ot file -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0" -ot file -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MsMpEng.exe" -ot file -actn setowner -ownr "n:Administrators"
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MsMpEng.exe" -ot file -actn ace -ace "n:Administrators;p:full"
+
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MpDefenderCoreService.exe" -ot file -actn setowner -ownr "n:Administrators"
+SetACL.exe -on "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25110.6-0\MpDefenderCoreService.exe" -ot file -actn ace -ace "n:Administrators;p:full"
+
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}" -ot reg -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Control\Power\EnergyEstimation\Storage" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Control\Power\EnergyEstimation\Storage" -ot reg -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\services\iaStor\Parameters" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\services\iaStor\Parameters" -ot reg -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Enum" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Enum" -ot reg -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Control\Storage" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Control\Storage" -ot reg -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Services\stornvme\Parameters" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Services\stornvme\Parameters" -ot reg -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "HKLM\System\CurrentControlSet\Services" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKLM\System\CurrentControlSet\Services" -ot reg -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\services\iaStorA\Parameters" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\services\iaStorA\Parameters" -ot reg -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Control\StorNVMe\Parameters" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Control\StorNVMe\Parameters" -ot reg -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" -ot reg -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Services\storahci\Parameters" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKLM\SYSTEM\CurrentControlSet\Services\storahci\Parameters" -ot reg -actn ace -ace "n:Administrators;p:full" -rec cont_obj
+
+SetACL.exe -on "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices" -ot reg -actn setowner -ownr "n:Administrators" -rec cont_obj
+SetACL.exe -on "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices" -ot reg -rec yes -actn ace -ace "n:Administrators;p:full" -rec cont_obj
 
 PAUSE

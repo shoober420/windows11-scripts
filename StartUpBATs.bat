@@ -7,34 +7,44 @@ rem # RECOMMENDED TO LAUNCH ON EXPERT INSTALL
 rem # Executes SetTimerResolution.exe
 rem # https://github.com/valleyofdoom/TimerResolution
 
+rem # DISABLING Event Trace Sessions BORKS WINGET
+
 PAUSE
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 rem call SetTimerResolution.bat
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call DisableServicesInternet.bat
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call DisableServicesWindows.bat
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call DisableWindowsUpdate.bat
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call DisableSENS.bat
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call DisableAppX.bat
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call DisableWindowsConnectionManager.bat
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call DWM_ExclusiveModeFramerateAveragingPeriodMs.bat
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call DisableUI.bat
+
+cd "%~dp0"
+call DisableMaintenanceServices.bat
+
+cd "%~dp0"
+call DisableAMDCrashDefender.bat
+
+cd "%~dp0"
 
 
 
@@ -65,7 +75,7 @@ goto :eof
 :gfxon
 echo User chose GraphicsPerfSvc: ON (REQUIRED FOR GPU SCHEDULING AND DLSS)
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call StartGraphicsPerfSvc.bat
 
 goto :end
@@ -73,7 +83,7 @@ goto :end
 :gfxoff
 echo User chose GraphicsPerfSvc: OFF
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call DisableGraphicsPerfSvc.bat
 
 goto :end
@@ -170,7 +180,7 @@ goto :eof
 :micon
 echo User chose Enable Microphone
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call EnableMicrophone.bat
 
 goto :end
@@ -178,7 +188,7 @@ goto :end
 :micoff
 echo User chose Disable Microphone
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+cd "%~dp0"
 call DisableMicrophone.bat
 
 goto :end
@@ -192,7 +202,104 @@ goto :end
 
 
 
-cd %USERPROFILE%\Downloads\windows11-scripts-main
+echo.
+echo Windows Firewall
+echo.
+echo 1. Disable Windows Firewall
+echo 2. Enable Windows Firewall
+echo 3. SKIP
+echo C. Cancel
+echo.
+choice /c 1234C /m "Choose an option :"
+
+if 4 EQU %ERRORLEVEL% (
+echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+call :skup
+) else if 2 EQU %ERRORLEVEL% (
+call :enwf
+) else if 1 EQU %ERRORLEVEL% (
+call :diswf
+) else if 0 EQU %ERRORLEVEL% (
+echo User bailed out.
+)
+
+goto :eof
+
+:diswf
+echo User chose Disable Windows Firewall
+
+cd "%~dp0"
+call DisableWindowsFirewall.bat
+
+goto :end
+
+:enwf
+echo User Chose Enable Windows Firewall
+
+cd "%~dp0"
+call EnableWindowsFirewall.bat
+
+goto :end
+
+:skup
+echo User chose SKIP
+
+goto :end
+
+:end
+
+
+
+echo.
+echo Event Trace Sessions
+echo.
+echo 1. Disable Event Trace Sessions (BORKS WINGET)
+echo 2. Enable Event Trace Sessions
+echo 3. SKIP
+echo C. Cancel
+echo.
+choice /c 1234C /m "Choose an option :"
+
+if 4 EQU %ERRORLEVEL% (
+echo User chose to cancel.
+) else if 3 EQU %ERRORLEVEL% (
+call :skupe
+) else if 2 EQU %ERRORLEVEL% (
+call :enets
+) else if 1 EQU %ERRORLEVEL% (
+call :disets
+) else if 0 EQU %ERRORLEVEL% (
+echo User bailed out.
+)
+
+goto :eof
+
+:disets
+echo User chose Disable Event Trace Sessions
+
+cd "%~dp0"
+call DisableEventTraceSessions.bat
+
+goto :end
+
+:ensets
+echo User chose Enable Event Trace Sessions
+
+cd "%~dp0"
+call EnableEventTraceSessions.bat
+
+goto :end
+
+:skupe
+echo User Chose SKIP
+
+goto :end
+
+:end
+
+
+cd "%~dp0"
 call DisableWMI.bat
 
 PAUSE

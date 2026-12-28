@@ -4,6 +4,8 @@ rem # Disabling Shell Infrastructure Host (sihost.exe) makes system much slower
 
 rem # Renaming dwmapi.dll freezes system after boot
 
+rem # Renaming dwminit.dll breaks video games (fullscreen)
+
 rem # https://youtu.be/K_4i6X5OAw8
 rem # https://youtu.be/1iXfUThaQ1Q
 rem # https://youtu.be/j6_GXujgM3Y

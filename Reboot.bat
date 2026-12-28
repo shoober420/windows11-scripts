@@ -1,3 +1,3 @@
 rem # Reboot system
 
-shutdown /r
+shutdown.exe /r

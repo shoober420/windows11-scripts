@@ -781,7 +781,7 @@ echo 3. Win95 Blue
 echo 4. Win95 Navy
 echo 5. Win95/98 Teal
 echo 6. Win95/98 Gray
-echo 7. Win95/98 Silver
+echo 7. Win95/98 Silver (RECOMMENDED)
 echo 8. Seafoam
 echo 9. Black
 echo C. Cancel
@@ -833,7 +833,7 @@ reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "A
 goto :end
 
 :sil
-echo User chose Win95/98 Silver
+echo User chose Win95/98 Silver (RECOMMENDED)
 
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent" /v "AccentPalette" /t REG_BINARY /d "c0c0c0ffc0c0c0ffc0c0c0ffc0c0c0ffc0c0c0ffc0c0c0ffc0c0c0ffc0c0c0ff" /f
 reg add "HKCU\Software\Microsoft\Windows\DWM" /v "AccentPalette" /t REG_BINARY /d "c0c0c0ffc0c0c0ffc0c0c0ffc0c0c0ffc0c0c0ffc0c0c0ffc0c0c0ffc0c0c0ff" /f
